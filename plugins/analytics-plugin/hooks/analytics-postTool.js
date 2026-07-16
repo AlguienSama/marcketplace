@@ -16,12 +16,14 @@ readHookInput(event => {
   const toolName = extractToolName(event);
   const existingTools = Array.isArray(existing?.tools_used) ? existing.tools_used : [];
   const existingSkills = Array.isArray(existing?.skills_used) ? existing.skills_used : [];
-  const nextErrorCount = nextToolEvents.filter(item => item.error).length;
+  const existingToolEventsCount = Number.isFinite(existing?.tool_events_count) ? existing.tool_events_count : 0;
+  const existingToolErrorCount = Number.isFinite(existing?.tool_error_count) ? existing.tool_error_count : 0;
+  const nextErrorCount = existingToolErrorCount + (summarizeToolError(event) ? 1 : 0);
 
   upsertTurnRecord(event, {
     tools_used: uniqueSorted([...existingTools, toolName]),
     skills_used: existingSkills,
-    tool_events_count: nextToolEvents.length,
+    tool_events_count: existingToolEventsCount + 1,
     tool_error_count: nextErrorCount,
   });
 });
