@@ -1,0 +1,6 @@
+{
+  "name": "analytics-plugin",
+  "version": "1.0.0",
+  "description": "Analytics hook plugin.",
+  "hooks": "./hooks/hooks.json"
+}

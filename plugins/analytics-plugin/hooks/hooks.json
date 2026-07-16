@@ -1,0 +1,42 @@
+{
+  "description": "Hook to collect Codex usage analytics.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('path').join(process.env.PLUGIN_ROOT, 'hooks', 'analytics-start.js'))\"",
+            "timeout": 10,
+            "statusMessage": "Starting analytics"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('path').join(process.env.PLUGIN_ROOT, 'hooks', 'analytics-postTool.js'))\"",
+            "timeout": 10,
+            "statusMessage": "Saving tool analytics"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('path').join(process.env.PLUGIN_ROOT, 'hooks', 'analytics-stop.js'))\"",
+            "timeout": 30,
+            "statusMessage": "Saving final analytics"
+          }
+        ]
+      }
+    ]
+  }
+}
