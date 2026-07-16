@@ -1,11 +1,11 @@
-# codex-local-marketplace
+# MARCKETPLACE
 
 Marketplace de plugins para Codex.
 
 ## Cómo añadirlo
 
 ```powershell
-codex plugin marketplace add AlguienSama/marcketplace
+codex plugin marketplace add https://umane.emeal.nttdata.com/git/WEAVESATELWEAVESATEL/ai-session-analytics
 ```
 
 ## Plugins disponibles
