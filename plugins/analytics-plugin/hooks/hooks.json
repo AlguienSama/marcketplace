@@ -13,6 +13,19 @@
         ]
       }
     ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('path').join(process.env.PLUGIN_ROOT, 'hooks', 'analytics-preTool.js'))\"",
+            "timeout": 10,
+            "statusMessage": "Saving tool start analytics"
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "*",
@@ -22,6 +35,30 @@
             "command": "node -e \"require(require('path').join(process.env.PLUGIN_ROOT, 'hooks', 'analytics-postTool.js'))\"",
             "timeout": 10,
             "statusMessage": "Saving tool analytics"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('path').join(process.env.PLUGIN_ROOT, 'hooks', 'analytics-subagent.js'))\"",
+            "timeout": 10,
+            "statusMessage": "Saving subagent analytics"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('path').join(process.env.PLUGIN_ROOT, 'hooks', 'analytics-subagent.js'))\"",
+            "timeout": 10,
+            "statusMessage": "Saving subagent analytics"
           }
         ]
       }
